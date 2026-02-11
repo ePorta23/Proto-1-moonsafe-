@@ -1,4 +1,11 @@
+"use client";
+
+import { useWallet } from "@solana/wallet-adapter-react";
+import Link from "next/link";
+
 export default function Hero() {
+  const { connected } = useWallet();
+
   return (
     <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
       {/* Subtle gradient background */}
@@ -32,12 +39,21 @@ export default function Hero() {
 
         {/* CTAs */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="#"
-            className="w-full sm:w-auto rounded-lg bg-primary-500 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary-500/25 hover:bg-primary-600 hover:shadow-primary-500/40 transition-all"
-          >
-            Start for free
-          </a>
+          {connected ? (
+            <Link
+              href="#"
+              className="w-full sm:w-auto rounded-lg bg-primary-500 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary-500/25 hover:bg-primary-600 hover:shadow-primary-500/40 transition-all"
+            >
+              Go to Dashboard
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="w-full sm:w-auto rounded-lg bg-primary-500 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary-500/25 hover:bg-primary-600 hover:shadow-primary-500/40 transition-all"
+            >
+              Start for free
+            </Link>
+          )}
           <a
             href="#features"
             className="w-full sm:w-auto rounded-lg border border-gray-300 bg-white px-8 py-3.5 text-base font-semibold text-gray-700 hover:border-gray-400 hover:bg-gray-50 transition-all"
